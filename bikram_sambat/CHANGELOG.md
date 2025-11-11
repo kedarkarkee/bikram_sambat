@@ -1,3 +1,7 @@
+## 1.1.0
+
+- Fixed add/subtract methods giving incorrect date
+
 ## 1.0.1
 
 - Added Bikram Sambat Date Format

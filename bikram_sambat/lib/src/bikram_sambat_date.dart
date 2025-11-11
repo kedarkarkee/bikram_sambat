@@ -250,31 +250,13 @@ class BikramSambat implements DateTime {
       r'^([+-]?\d{4,6})-?(\d\d)-?(\d\d)' // Day part.
       r'(?:[ T](\d\d)(?::?(\d\d)(?::?(\d\d)(?:[.,](\d{1,6}))?)?)?' // Time part.
       r'( ?[zZ]| ?([-+])(\d\d)(?::?(\d\d))?)?)?$');
+  @override
+  BikramSambat add(Duration duration) =>
+      toDateTime().add(duration).toBikramSambat();
 
   @override
-  BikramSambat add(Duration duration) => BikramSambat(
-        year,
-        month,
-        day,
-        hour,
-        minute,
-        second,
-        millisecond,
-        microsecond + duration.inMicroseconds,
-      );
-
-  @override
-  BikramSambat subtract(Duration duration) => BikramSambat(
-        year,
-        month,
-        day,
-        hour,
-        minute,
-        second,
-        millisecond,
-        microsecond - duration.inMicroseconds,
-      );
-
+  BikramSambat subtract(Duration duration) =>
+      toDateTime().subtract(duration).toBikramSambat();
   @override
   int compareTo(covariant BikramSambat other) {
     if (isBefore(other)) {

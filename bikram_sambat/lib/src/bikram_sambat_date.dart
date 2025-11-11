@@ -61,40 +61,31 @@ class BikramSambat implements DateTime {
     int millisecond = 0,
     int microsecond = 0,
   ]) {
-    millisecond += microsecond ~/ Duration.microsecondsPerMillisecond;
-    microsecond %= Duration.microsecondsPerMillisecond;
-    if (microsecond < 0) {
-      microsecond += Duration.microsecondsPerMillisecond;
-      millisecond--;
-    }
+    // Combine all time components into a single signed microsecond value.
+    final totalMicroseconds = hour * _microsPerHour +
+        minute * _microsPerMinute +
+        second * _microsPerSecond +
+        millisecond * _microsPerMilli +
+        microsecond;
 
-    second += millisecond ~/ Duration.millisecondsPerSecond;
-    millisecond %= Duration.millisecondsPerSecond;
-    if (millisecond < 0) {
-      millisecond += Duration.millisecondsPerSecond;
-      second--;
-    }
+    // Whole-day offset
+    final dayOffset = (totalMicroseconds / _microsPerDay).floor();
+    day += dayOffset;
 
-    minute += second ~/ Duration.secondsPerMinute;
-    second %= Duration.secondsPerMinute;
-    if (second < 0) {
-      second += Duration.secondsPerMinute;
-      minute--;
-    }
+    // Remainder inside the resulting day: guaranteed 0 <= rem < microsPerDay.
+    var rem = totalMicroseconds - dayOffset * _microsPerDay;
 
-    hour += minute ~/ Duration.minutesPerHour;
-    minute %= Duration.minutesPerHour;
-    if (minute < 0) {
-      minute += Duration.minutesPerHour;
-      hour--;
-    }
+    hour = rem ~/ _microsPerHour;
+    rem = rem % _microsPerHour;
 
-    day += hour ~/ Duration.hoursPerDay;
-    hour %= Duration.hoursPerDay;
-    if (hour < 0) {
-      hour += Duration.hoursPerDay;
-      day--;
-    }
+    minute = rem ~/ _microsPerMinute;
+    rem = rem % _microsPerMinute;
+
+    second = rem ~/ _microsPerSecond;
+    rem = rem % _microsPerSecond;
+
+    millisecond = rem ~/ _microsPerMilli;
+    microsecond = rem % _microsPerMilli;
 
     // Adjusting month
     if (month > 12) {
@@ -250,13 +241,31 @@ class BikramSambat implements DateTime {
       r'^([+-]?\d{4,6})-?(\d\d)-?(\d\d)' // Day part.
       r'(?:[ T](\d\d)(?::?(\d\d)(?::?(\d\d)(?:[.,](\d{1,6}))?)?)?' // Time part.
       r'( ?[zZ]| ?([-+])(\d\d)(?::?(\d\d))?)?)?$');
-  @override
-  BikramSambat add(Duration duration) =>
-      toDateTime().add(duration).toBikramSambat();
 
   @override
-  BikramSambat subtract(Duration duration) =>
-      toDateTime().subtract(duration).toBikramSambat();
+  BikramSambat add(Duration duration) => BikramSambat(
+        year,
+        month,
+        day,
+        hour,
+        minute,
+        second,
+        millisecond,
+        microsecond + duration.inMicroseconds,
+      );
+
+  @override
+  BikramSambat subtract(Duration duration) => BikramSambat(
+        year,
+        month,
+        day,
+        hour,
+        minute,
+        second,
+        millisecond,
+        microsecond - duration.inMicroseconds,
+      );
+
   @override
   int compareTo(covariant BikramSambat other) {
     if (isBefore(other)) {

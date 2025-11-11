@@ -1,3 +1,7 @@
+## 1.1.1
+
+- Fixed negative rollover handling
+
 ## 1.1.0
 
 - Fixed add/subtract methods giving incorrect date

@@ -1,5 +1,11 @@
 part of 'bikram_sambat_date.dart';
 
+const int _microsPerMilli = 1000;
+const int _microsPerSecond = 1000000; // 1000 * 1000
+const int _microsPerMinute = 60000000; // 60 * 1_000_000
+const int _microsPerHour = 3600000000; // 60 * 60 * 1_000_000
+const int _microsPerDay = 86400000000; // 24 * 60 * 60 * 1_000_000
+
 const _minSupportedYear = 1969;
 const _maxSupportedYear = 2200;
 

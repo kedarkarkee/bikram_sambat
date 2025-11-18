@@ -7,12 +7,15 @@ issue_tracker: https://github.com/kedarkarkee/bikram_sambat/issues
 documentation: https://github.com/kedarkarkee/bikram_sambat/blob/main/bikram_sambat_date_picker/README.md
 
 environment:
-  sdk: ^3.8.1
-  flutter: ">=1.17.0"
+  sdk: ">=3.8.0 <4.0.0"
+  flutter: ">=3.32.0"
 
 dependencies:
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  bikram_sambat: ^1.1.2
 
 dev_dependencies:
   flutter_test:

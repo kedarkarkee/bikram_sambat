@@ -334,6 +334,9 @@ class BikramSambat implements DateTime {
   @override
   Duration get timeZoneOffset => _nepalTimeZoneOffset;
 
+  /// Gives the total number of days in current month
+  int get daysInMonth => _getMonthList(year)[month];
+
   @override
   String toIso8601String() {
     final buffer = StringBuffer();

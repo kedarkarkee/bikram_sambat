@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:bikram_sambat/bikram_sambat.dart';
 
+/// Delegate for Bikram Sambat Calendar
 class BikramSambatCalendarDelegate extends CalendarDelegate<BikramSambat> {
   const BikramSambatCalendarDelegate();
 

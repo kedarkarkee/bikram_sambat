@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:bikram_sambat_date_picker/bikram_sambat_date_picker.dart';
+// ignore: depend_on_referenced_packages
+import 'package:bikram_sambat/bikram_sambat.dart';
 
 void main() {
   runApp(const MyApp());
@@ -12,6 +16,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Bikram Sambat Date Picker Example',
+      localizationsDelegates: [GlobalMaterialLocalizations.delegate],
       theme: ThemeData(
         // This is the theme of your application.
         //
@@ -54,15 +59,16 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-  DateTime? _selectedDate;
-  DateTimeRange? _selectedDateRange;
+  BikramSambat? _selectedDate;
+  DateTimeRange<BikramSambat>? _selectedDateRange;
 
   void _showDatePicker() {
-    showDatePicker(
+    showBikramSambatDatePicker(
       context: context,
-      initialDate: _selectedDate ?? DateTime.now(),
-      firstDate: DateTime(2000),
-      lastDate: DateTime.now().add(Duration(days: 365)),
+      initialDate: _selectedDate ?? BikramSambat.now(),
+      firstDate: BikramSambat(2000),
+      lastDate: BikramSambat.now().add(Duration(days: 365)),
+      locale: Locale('ne'),
     ).then((d) {
       setState(() {
         _selectedDate = d;
@@ -71,11 +77,12 @@ class _MyHomePageState extends State<MyHomePage> {
   }
 
   void _showDateRangePicker() {
-    showDateRangePicker(
+    showBikramSambatDateRangePicker(
       context: context,
       initialDateRange: _selectedDateRange,
-      firstDate: DateTime(2000),
-      lastDate: DateTime.now().add(Duration(days: 365)),
+      firstDate: BikramSambat(2000),
+      lastDate: BikramSambat.now().add(Duration(days: 365)),
+      locale: Locale('ne'),
     ).then((d) {
       setState(() {
         _selectedDateRange = d;

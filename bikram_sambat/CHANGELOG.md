@@ -1,3 +1,7 @@
+## 1.2.0
+
+- `Breaking Change`: `Q` and its variants now format quarter based on calendar month. Previously it would format based on Fiscal Quarter. Now, `R` formats fiscal quarter where `Q` formats calendar month quarter.
+ 
 ## 1.1.2
 
 - Add getDaysInMonth method

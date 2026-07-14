@@ -79,11 +79,17 @@ class BSDateFormat {
   BSDateFormat.MMMMMEEEEd([BSLanguage? language])
       : this('EEE, MMMMM d', language);
 
-  /// `2077-11-05` -> Eng: `Q3`  Nep: `Q३`
+  /// `2077-11-05` -> Eng: `Q4`  Nep: `Q४`
   BSDateFormat.QQQ([BSLanguage? language]) : this('QQQ', language);
 
-  /// `2078-06-15` -> Eng: `1st quarter`  Nep: `पहिलो तिमाही`
+  /// `2078-01-15` -> Eng: `1st quarter`  Nep: `पहिलो तिमाही`
   BSDateFormat.QQQQ([BSLanguage? language]) : this('QQQQ', language);
+
+  /// `Fiscal Year Quarter` `2077-11-05` -> Eng: `Q3`  Nep: `Q३`
+  BSDateFormat.RRR([BSLanguage? language]) : this('RRR', language);
+
+  /// `2078-06-15` -> Eng: `1st quarter`  Nep: `पहिलो तिमाही`
+  BSDateFormat.RRRR([BSLanguage? language]) : this('RRRR', language);
 
   /// `2078-02-22` -> Eng: `2078`  Nep: `२०७८`
   BSDateFormat.y([BSLanguage? language]) : this('y', language);
@@ -126,10 +132,10 @@ class BSDateFormat {
   BSDateFormat.yMMMMMEEEEd([BSLanguage? language])
       : this('EEE, MMMMM d, y', language);
 
-  /// `2079-03-22` -> Eng: `Q4 2079`  Nep: `Q४ २०७९`
+  /// `2079-11-22` -> Eng: `Q4 2079`  Nep: `Q४ २०७९`
   BSDateFormat.yQQQ([BSLanguage? language]) : this('QQQ y', language);
 
-  /// `2079-12-30` -> Eng: `3rd quarter 2079`  Nep: `तेस्रो तिमाही २०७९`
+  /// `2079-9-30` -> Eng: `3rd quarter 2079`  Nep: `तेस्रो तिमाही २०७९`
   BSDateFormat.yQQQQ([BSLanguage? language]) : this('QQQQ y', language);
 
   /// `2076-08-05T14:04:25` -> Eng: `14`  Nep: `१४`
@@ -193,7 +199,8 @@ class BSDateFormat {
   // e.g. in "hh:mm:ss" will match hh, mm, and ss. But in "hms" would
   // match each letter individually.
   static final _fieldRegExp = RegExp(
-      '^(?:G+|y+|M+|k+|S+|E+|a+|h+|K+|H+|c+|L+|Q+|d+|D+|m+|s+|v+|z+|Z+)');
+    '^(?:G+|y+|M+|k+|S+|E+|a+|h+|K+|H+|c+|L+|Q+|R+|d+|D+|m+|s+|v+|z+|Z+)',
+  );
 
   // Everything else - A sequence that is not quotes or field characters.
   // e.g. in "hh:mm:ss" will match the colons.
@@ -281,6 +288,9 @@ class BSDateFormat {
         break;
       case 'Q':
         buffer.write(_formatQuarter(date.month, fieldLength));
+        break;
+      case 'R':
+        buffer.write(_formatFiscalQuarter(date.month, fieldLength));
         break;
       default:
         // For any unhandled patterns, just output the field as-is
@@ -411,6 +421,28 @@ class BSDateFormat {
   }
 
   String _formatQuarter(int month, int length) {
+    final quarter = ((month - 1) ~/ 3) + 1;
+    final quarterStr = _language.isEnglish
+        ? quarter.toString()
+        : _toNepaliDigits(quarter.toString());
+    if (length == 1) {
+      return quarterStr;
+    } else if (length == 2) {
+      return '0$quarterStr';
+    } else if (length == 3) {
+      return 'Q$quarterStr';
+    } else {
+      final suffixes = _language.isEnglish
+          ? ['st', 'nd', 'rd', 'th']
+          : ['पहिलो', 'दोश्रो', 'तेस्रो', 'चौथो'];
+      final suffix = quarter <= 3 ? suffixes[quarter - 1] : suffixes[3];
+      final quarterPrefix = _language.isEnglish ? '$quarterStr$suffix' : suffix;
+      final quarterName = _language.isEnglish ? 'quarter' : 'तिमाही';
+      return '$quarterPrefix $quarterName';
+    }
+  }
+
+  String _formatFiscalQuarter(int month, int length) {
     final quarter = ((((month + 8) / 3).floor() % 4) + 1);
     final quarterStr = _language.isEnglish
         ? quarter.toString()

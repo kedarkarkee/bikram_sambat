@@ -27,8 +27,10 @@ void main() {
       'Monday, Marga 1',
       'सोमबार, मार्ग १'
     ),
-    (BSDateFormat.QQQ, '2077-11-05', 'Q3', 'Q३'),
-    (BSDateFormat.QQQQ, '2078-06-15', '1st quarter', 'पहिलो तिमाही'),
+    (BSDateFormat.QQQ, '2077-11-05', 'Q4', 'Q४'),
+    (BSDateFormat.QQQQ, '2078-06-15', '2nd quarter', 'दोश्रो तिमाही'),
+    (BSDateFormat.RRR, '2077-11-05', 'Q3', 'Q३'),
+    (BSDateFormat.RRRR, '2078-06-15', '1st quarter', 'पहिलो तिमाही'),
     (BSDateFormat.y, '2078-02-22', '2078', '२०७८'),
     (BSDateFormat.yM, '2078-03-30', '2078/03', '२०७८/०३'),
     (BSDateFormat.yMd, '2078-05-08', '2078/05/08', '२०७८/०५/०८'),
@@ -58,13 +60,8 @@ void main() {
       'Saturday, Jestha 14, 2079',
       'शनिबार, जेष्ठ १४, २०७९'
     ),
-    (BSDateFormat.yQQQ, '2079-03-22', 'Q4 2079', 'Q४ २०७९'),
-    (
-      BSDateFormat.yQQQQ,
-      '2079-12-30',
-      '3rd quarter 2079',
-      'तेस्रो तिमाही २०७९'
-    ),
+    (BSDateFormat.yQQQ, '2079-03-22', 'Q1 2079', 'Q१ २०७९'),
+    (BSDateFormat.yQQQQ, '2079-12-30', '4th quarter 2079', 'चौथो तिमाही २०७९'),
     (BSDateFormat.H, '2080-01-01T08:30:45', '08', '०८'),
     (BSDateFormat.Hm, '2080-02-02T14:25:30', '14:25', '१४:२५'),
     (BSDateFormat.Hms, '2080-03-03T23:59:59', '23:59:59', '२३:५९:५९'),
@@ -233,10 +230,10 @@ void main() {
     });
 
     test('Q', () {
-      final date1 = BikramSambat(2082, 4, 1);
-      final date2 = BikramSambat(2082, 9, 15);
-      final date3 = BikramSambat(2082, 10, 25);
-      final date4 = BikramSambat(2082, 2, 12);
+      final date1 = BikramSambat(2082, 2, 12);
+      final date2 = BikramSambat(2082, 4, 1);
+      final date3 = BikramSambat(2082, 9, 15);
+      final date4 = BikramSambat(2082, 10, 25);
 
       expect(BSDateFormat.QQQ().format(date1), 'Q1');
       expect(BSDateFormat.QQQ().format(date2), 'Q2');
@@ -252,6 +249,28 @@ void main() {
           BSDateFormat.QQQQ(BSLanguage.nepali).format(date2), 'दोश्रो तिमाही');
       expect(BSDateFormat.QQQQ().format(date4), '4th quarter');
       expect(BSDateFormat.QQQQ(BSLanguage.nepali).format(date4), 'चौथो तिमाही');
+    });
+
+    test('R', () {
+      final date1 = BikramSambat(2082, 4, 1);
+      final date2 = BikramSambat(2082, 9, 15);
+      final date3 = BikramSambat(2082, 10, 25);
+      final date4 = BikramSambat(2082, 2, 12);
+
+      expect(BSDateFormat.RRR().format(date1), 'Q1');
+      expect(BSDateFormat.RRR().format(date2), 'Q2');
+      expect(BSDateFormat.RRR().format(date3), 'Q3');
+      expect(BSDateFormat.RRR().format(date4), 'Q4');
+      expect(BSDateFormat.RRR(BSLanguage.nepali).format(date1), 'Q१');
+      expect(BSDateFormat.RRR(BSLanguage.nepali).format(date2), 'Q२');
+      expect(BSDateFormat.RRR(BSLanguage.nepali).format(date3), 'Q३');
+      expect(BSDateFormat.RRR(BSLanguage.nepali).format(date4), 'Q४');
+
+      expect(BSDateFormat.RRRR().format(date2), '2nd quarter');
+      expect(
+          BSDateFormat.RRRR(BSLanguage.nepali).format(date2), 'दोश्रो तिमाही');
+      expect(BSDateFormat.RRRR().format(date4), '4th quarter');
+      expect(BSDateFormat.RRRR(BSLanguage.nepali).format(date4), 'चौथो तिमाही');
     });
 
     test('y', () {
@@ -339,13 +358,13 @@ void main() {
           'सोमबार, मार्ग २९, २०८२');
     });
     test('yQQQ', () {
-      final date = BikramSambat(2082, 5, 29);
+      final date = BikramSambat(2082, 2, 29);
       expect(BSDateFormat.yQQQ().format(date), 'Q1 2082');
       expect(BSDateFormat.yQQQ(BSLanguage.nepali).format(date), 'Q१ २०८२');
     });
 
     test('yQQQQ', () {
-      final date = BikramSambat(2082, 8, 29);
+      final date = BikramSambat(2082, 5, 29);
       expect(BSDateFormat.yQQQQ().format(date), '2nd quarter 2082');
       expect(BSDateFormat.yQQQQ(BSLanguage.nepali).format(date),
           'दोश्रो तिमाही २०८२');

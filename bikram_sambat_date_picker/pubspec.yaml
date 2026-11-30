@@ -15,7 +15,8 @@ dependencies:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
-  bikram_sambat: ^1.1.2
+  bikram_sambat: ^1.2.0
+  material_ui: ^1.11.1
 
 dev_dependencies:
   flutter_test:
